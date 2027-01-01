@@ -235,3 +235,25 @@ for name,loc,tgt in angles:
     bpy.ops.render.render(write_still=True)
     print('ANGLE_DONE',name)
 print('ALIEN_BOOTH_DONE')
+
+# --- Claude layer split: bg behind avatar, booth in front ---
+BOOTH_PREFIXES=('Booth','Speaker','DJ202','Jog','Pad','Knob','Crossfader','Lap','Laptop','Lid','FrontBar')
+def set_hidden(prefixes, hidden):
+    for o in bpy.data.objects:
+        if o.name.startswith(prefixes):
+            o.hide_render=hidden
+scene.camera=cam
+# background layer: hide booth group
+set_hidden(BOOTH_PREFIXES, True)
+scene.render.film_transparent=False
+scene.render.filepath=os.path.join(docs,'alien-dj-booth-bg.png')
+bpy.ops.render.render(write_still=True)
+# booth foreground layer: show booth, hide everything else except lights/camera
+set_hidden(BOOTH_PREFIXES, False)
+for o in bpy.data.objects:
+    if o.type not in ('LIGHT','CAMERA') and not o.name.startswith(BOOTH_PREFIXES):
+        o.hide_render=True
+scene.render.film_transparent=True
+scene.render.filepath=os.path.join(docs,'alien-dj-booth-foreground.png')
+bpy.ops.render.render(write_still=True)
+print('LAYER SPLIT DONE')

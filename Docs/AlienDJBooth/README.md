@@ -26,3 +26,6 @@ ceiling rings, neon pillars, reflective floor with light strips.
   Alien DJ Booth.blend); binary files are not in this commit.
 - GPU: GTX 1070. Keep Eevee render cost in check; OBS/VNyan closed during
   heavy renders.
+
+## Update 2027-01-01 layer split
+Claude layer split applied in Blender. Script now also renders alien-dj-booth-bg.png (Earth, WMCYN band, rings, pillars, floor) and alien-dj-booth-foreground.png (transparent booth, speakers, DJ-202, laptop) for OBS avatar sandwich. Renders stay on Gio PC, script in repo.
